@@ -34,13 +34,34 @@ Signature changes between builds prevent in-place upgrades. Use the same signing
    - `com.splendapps.checkmate`
 4. If you also use Play-signed Checkmate, enable the `repairipfix` module and scope it to `com.splendapps.checkmate`.
 
+### Vector CLI (root)
+
+On Vector the same steps can be done from a root shell. The `/0` suffix is the Android user id:
+
+```sh
+# Optional: install via pm first
+su -c "pm install -r /data/local/tmp/reckless-lsposed-v1.0.0.apk"
+
+su -c "/data/adb/lspd/cli modules enable com.reckless.chessmodule"
+su -c "/data/adb/lspd/cli scope set com.reckless.chessmodule com.chess/0 com.splendapps.checkmate/0"
+
+# Companion PairIP bypass for the original Play-signed Checkmate (separate module):
+su -c "/data/adb/lspd/cli modules enable com.repairipfix.lsposed"
+su -c "/data/adb/lspd/cli scope add com.repairipfix.lsposed com.splendapps.checkmate/0"
+
+# Verify and restart targets
+su -c "/data/adb/lspd/cli modules ls"
+su -c "/data/adb/lspd/cli scope ls com.reckless.chessmodule"
+su -c "am force-stop com.chess; am force-stop com.splendapps.checkmate"
+```
+
 ### Refresh the module path after reinstall
 
 After every reinstall, update, or path change the framework may still reference the previous APK path. Symptoms are the module showing as enabled but no overlay, or a `module not loaded` message in the logs.
 
 Fix it by:
 
-1. Disabling the module in the framework manager, then re-enabling it.
+1. Disabling the module in the framework manager, then re-enabling it (on Vector CLI: `/data/adb/lspd/cli modules enable com.reckless.chessmodule`).
 2. Using the framework's refresh or reload action for the module, if present.
 3. Force-stopping Chess.com and Checkmate, then reopening them.
 4. Rebooting the device if the old path persists.
