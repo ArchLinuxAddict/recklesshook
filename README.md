@@ -55,7 +55,32 @@ Other versions may work, but the board classes are obfuscated and can change bet
 4. **Refresh the module path after reinstalling.** After every reinstall or update the framework may still point at the old APK path. Disable and re-enable the module, or use the framework's refresh action, then force-stop the target apps. Reboot if the old path persists.
 5. Open Chess.com or Checkmate and start a game or analysis board. The overlay appears once a position is shown.
 
-For troubleshooting, the Vector CLI, and LSPatch steps for non-root devices, see [docs/INSTALL.md](docs/INSTALL.md).
+### Non-root installation (LSPatch)
+
+RecklessHook also runs without root when embedded into a patched copy of the target app with
+[JingMatrix's LSPatch](https://github.com/JingMatrix/LSPatch) (verified with LSPatch v1.2 build 487,
+libxposed API 102, non-root Android 17, Chess.com 4.10.40).
+
+1. Download the LSPatch CLI jar (`lspatch-v1.2-487-release.jar`) and have the app's split APKs
+   (`base.apk`, `split_config.arm64_v8a.apk`, `split_config.xxhdpi.apk`) ready.
+2. Run the helper script, which embeds the module, sets LSPatch signature bypass level 2, bundles
+   `libreckless.so` into the patched arm64 split (the module's own native dir is unavailable under
+   LSPatch), and re-signs the splits:
+   ```sh
+   LSPATCH_KEYSTORE=release.jks LSPATCH_KEYSTORE_PASS=... \
+   LSPATCH_KEY_ALIAS=release LSPATCH_KEY_PASS=... \
+   scripts/lspatch_patch.sh lspatch-v1.2-487-release.jar \
+     dist/recklesshook-v1.0.0.apk ./out \
+     base.apk split_config.arm64_v8a.apk split_config.xxhdpi.apk
+   ```
+3. Install the patched split set with `adb install-multiple -r --user 0 out/*.apk` and open the app.
+
+LSPatch is verified with Chess.com. Checkmate's PairIP protection is not handled under LSPatch
+(use the companion `repairipfix` module with root). Patched copies do not receive Play updates;
+re-patch after app updates. See [docs/INSTALL.md](docs/INSTALL.md#non-root-installation-lspatch)
+for the full walkthrough and limitations.
+
+For troubleshooting and the Vector CLI, see [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Usage and settings
 
