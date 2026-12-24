@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "reckless-lsposed"
+rootProject.name = "recklesshook"
 include(":app")

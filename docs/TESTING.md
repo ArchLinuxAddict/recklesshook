@@ -1,6 +1,6 @@
 # Testing and verification
 
-This document describes how to verify a build of Reckless LSPosed. The repository does not currently include an automated JVM unit test suite. Verification consists of build checks, APK inspection, and manual device tests.
+This document describes how to verify a build of RecklessHook. The repository does not currently include an automated JVM unit test suite. Verification consists of build checks, APK inspection, and manual device tests.
 
 ## Build checks
 

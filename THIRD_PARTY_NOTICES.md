@@ -1,6 +1,6 @@
 # Third-party notices
 
-Reckless LSPosed bundles or depends on the following third-party components.
+RecklessHook bundles or depends on the following third-party components.
 
 ## Reckless chess engine
 

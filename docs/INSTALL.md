@@ -14,13 +14,13 @@ This guide expands on the install steps in the [README](../README.md).
 Install the APK over an existing version without losing settings:
 
 ```sh
-adb install -r reckless-lsposed-v1.0.0.apk
+adb install -r recklesshook-v1.0.0.apk
 ```
 
 On the device, with a file manager or a root shell:
 
 ```sh
-pm install -r /data/local/tmp/reckless-lsposed-v1.0.0.apk
+pm install -r /data/local/tmp/recklesshook-v1.0.0.apk
 ```
 
 Signature changes between builds prevent in-place upgrades. Use the same signing key for every release.
@@ -28,7 +28,7 @@ Signature changes between builds prevent in-place upgrades. Use the same signing
 ## Enable and scope
 
 1. Open the LSPosed or Vector manager.
-2. Enable **Reckless LSPosed**.
+2. Enable **RecklessHook**.
 3. Set the scope to:
    - `com.chess`
    - `com.splendapps.checkmate`
@@ -40,7 +40,7 @@ On Vector the same steps can be done from a root shell. The `/0` suffix is the A
 
 ```sh
 # Optional: install via pm first
-su -c "pm install -r /data/local/tmp/reckless-lsposed-v1.0.0.apk"
+su -c "pm install -r /data/local/tmp/recklesshook-v1.0.0.apk"
 
 su -c "/data/adb/lspd/cli modules enable com.reckless.chessmodule"
 su -c "/data/adb/lspd/cli scope set com.reckless.chessmodule com.chess/0 com.splendapps.checkmate/0"
@@ -71,7 +71,7 @@ Fix it by:
 LSPatch embeds the module into a patched copy of the target app, so no root or framework is required on the device.
 
 1. Install LSPatch on the device.
-2. Select the target app (Chess.com or Checkmate) and the Reckless LSPosed APK as the module.
+2. Select the target app (Chess.com or Checkmate) and the RecklessHook APK as the module.
 3. Patch the app and install the resulting APK, which runs alongside the original.
 4. Open the patched app and check that the overlay appears on a board.
 

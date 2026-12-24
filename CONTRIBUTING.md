@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in Reckless LSPosed. Bug reports, fixes, and documentation improvements are welcome.
+Thanks for your interest in RecklessHook. Bug reports, fixes, and documentation improvements are welcome.
 
 ## Getting started
 

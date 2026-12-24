@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes how Reckless LSPosed is organized, from hook registration to overlay drawing. Source paths are relative to `app/src/main/java/com/reckless/chessmodule/`.
+This document describes how RecklessHook is organized, from hook registration to overlay drawing. Source paths are relative to `app/src/main/java/com/reckless/chessmodule/`.
 
 ## Overview
 

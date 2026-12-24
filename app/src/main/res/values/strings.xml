@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Reckless LSPosed</string>
+    <string name="app_name">RecklessHook</string>
     <string name="module_description">Chess engine assistant for Chess.com and Checkmate apps</string>
-    <string name="title">Reckless Chess</string>
+    <string name="title">RecklessHook</string>
     <string name="version_format">Version %1$s</string>
 
     <string name="status_connected">Framework connected</string>

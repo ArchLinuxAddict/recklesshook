@@ -1,18 +1,18 @@
-# Reckless LSPosed
+# RecklessHook
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 ![Android 28+](https://img.shields.io/badge/Android-28%2B-3DDC84?logo=android&logoColor=white)
 ![LSPosed API 101-102](https://img.shields.io/badge/LSPosed%20API-101--102-orange)
 ![Reckless 0.10.0-dev](https://img.shields.io/badge/Reckless-0.10.0--dev-8A2BE2)
 
-**Reckless LSPosed** is an Xposed/LSPosed module that overlays the [Reckless](https://github.com/codedeliveryservice/Reckless) chess engine on the board in Chess.com and Checkmate. It reads the position the app is displaying, runs a local UCI search, and draws the best move, evaluation, and principal variations on top of the board.
+**RecklessHook** is an Xposed/LSPosed module that overlays the [Reckless](https://github.com/codedeliveryservice/Reckless) chess engine on the board in Chess.com and Checkmate. It reads the position the app is displaying, runs a local UCI search, and draws the best move, evaluation, and principal variations on top of the board.
 
 > **Fair play:** using an engine during rated or live games violates the rules of chess platforms and can get your account banned. This project is intended for analysis, bot games, and research. See the [Disclaimer](#disclaimer).
 
 <p align="center">
   <img src="docs/screenshots/chess-board.png" alt="Reckless overlay on Chess.com" width="30%">
   <img src="docs/screenshots/checkmate-board.png" alt="Reckless overlay on Checkmate" width="30%">
-  <img src="docs/screenshots/module-ui.png" alt="Reckless LSPosed settings screen" width="30%">
+  <img src="docs/screenshots/module-ui.png" alt="RecklessHook settings screen" width="30%">
 </p>
 
 ## Features
@@ -44,10 +44,10 @@ Other versions may work, but the board classes are obfuscated and can change bet
 
 ## Installation
 
-1. **Build or download** the APK (`reckless-lsposed-v1.0.0.apk`).
+1. **Build or download** the APK (`recklesshook-v1.0.0.apk`).
 2. **Install** it:
    ```sh
-   adb install -r reckless-lsposed-v1.0.0.apk
+   adb install -r recklesshook-v1.0.0.apk
    ```
 3. **Enable the module** in your LSPosed or Vector manager and select the scope:
    - `com.chess` (Chess.com)
@@ -59,7 +59,7 @@ For troubleshooting, the Vector CLI, and LSPatch steps for non-root devices, see
 
 ## Usage and settings
 
-Open **Reckless LSPosed** from the launcher. The settings are stored in the module's preferences (`reckless_config`) and read by the hooks through the framework.
+Open **RecklessHook** from the launcher. The settings are stored in the module's preferences (`reckless_config`) and read by the hooks through the framework.
 
 | Key | Default | Allowed range | Description |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ For the full hook targets, geometry, and engine lifecycle, see [docs/ARCHITECTUR
 
 ### PairIP and Checkmate
 
-The Play-signed Checkmate build is protected by Google's PairIP anti-tamper runtime, which blocks hooking. PairIP handling is **not** part of this module. It lives in the separate companion module `repairipfix`, which is distributed from its own repository and should be scoped to `com.splendapps.checkmate` alongside Reckless LSPosed.
+The Play-signed Checkmate build is protected by Google's PairIP anti-tamper runtime, which blocks hooking. PairIP handling is **not** part of this module. It lives in the separate companion module `repairipfix`, which is distributed from its own repository and should be scoped to `com.splendapps.checkmate` alongside RecklessHook.
 
 Checkmate builds that were already patched by RePairip are also supported directly: `CheckmateHook` installs a small compatibility stub that answers the `VMRunner` calls RePairip leaves unresolved. The stub is a no-op when the class is absent, so it is harmless on other builds.
 
@@ -96,8 +96,8 @@ Checkmate builds that were already patched by RePairip are also supported direct
 Requirements: JDK 17, Android SDK with platform `android-37.0` and build-tools `36.0.0`.
 
 ```sh
-git clone https://github.com/ArchLinuxAddict/reckless-lsposed.git
-cd reckless-lsposed
+git clone https://github.com/ArchLinuxAddict/recklesshook.git
+cd recklesshook
 echo "sdk.dir=/path/to/android-sdk" > local.properties
 ./gradlew :app:assembleRelease
 ```
@@ -147,7 +147,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT
 
 ## Disclaimer
 
-Reckless LSPosed is an independent project. It is not affiliated with, endorsed by, or sponsored by Chess.com, Checkmate (SplendApps), or the authors of Reckless.
+RecklessHook is an independent project. It is not affiliated with, endorsed by, or sponsored by Chess.com, Checkmate (SplendApps), or the authors of Reckless.
 
 Using an engine in live or rated games violates the fair-play rules of Chess.com and most other chess platforms and can result in account bans. The intended uses are analysis, bot or practice games, and research. You are responsible for how you use this software and for complying with the terms of the apps involved.
 
