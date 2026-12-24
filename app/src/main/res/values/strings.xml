@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reckless LSPosed</string>
+    <string name="module_description">Chess engine assistant for Chess.com and Checkmate apps</string>
+    <string name="title">Reckless Chess</string>
+    <string name="version_format">Version %1$s</string>
+
+    <string name="status_connected">Framework connected</string>
+    <string name="status_disconnected">Not connected</string>
+    <string name="status_checking">Checking…</string>
+    <string name="status_loading">Checking module status…</string>
+
+    <string name="section_engine">Engine</string>
+    <string name="section_overlay">Overlay</string>
+    <string name="section_test">Test Reckless</string>
+    <string name="section_setup">Setup</string>
+    <string name="section_display">Display</string>
+
+    <string name="engine_enabled">Enable engine assistant</string>
+    <string name="move_time_ms">Move time</string>
+    <string name="move_time_value">%1$d ms</string>
+    <string name="move_time_hint">100–5000 ms, step 50 ms</string>
+    <string name="depth">Search depth</string>
+    <string name="depth_value">Depth %1$d</string>
+    <string name="depth_time_only">Time only</string>
+    <string name="depth_hint">0 = time only, up to 30</string>
+    <string name="multi_pv">MultiPV (lines)</string>
+    <string name="threads">Threads</string>
+
+    <string name="show_arrow">Show best-move arrow</string>
+    <string name="show_eval">Show evaluation</string>
+    <string name="show_eval_bar">Eval bar</string>
+    <string name="show_detail">Badge detail (depth / nps)</string>
+
+    <string name="test_engine_desc">Runs the bundled Reckless engine in this app on the starting position for 800 ms.</string>
+    <string name="test_engine_button">Run engine test</string>
+    <string name="test_engine_idle">Ready to test</string>
+    <string name="test_engine_thinking">Thinking…</string>
+    <string name="test_engine_thinking_depth">Thinking… depth %1$d</string>
+    <string name="test_engine_done">Test complete</string>
+    <string name="test_engine_failed">Test failed</string>
+    <string name="test_no_result">No test run yet.</string>
+    <string name="test_result_name">Engine: %1$s</string>
+    <string name="test_result_move">Best move: %1$s</string>
+    <string name="test_result_score">Score: %1$s</string>
+    <string name="test_result_depth">Depth: %1$d</string>
+    <string name="test_result_nps">Speed: %1$s</string>
+    <string name="test_no_move">none</string>
+    <string name="test_binary_missing">Bundled engine binary libreckless.so was not found.</string>
+    <string name="test_analyze_failed">Engine did not start the search.</string>
+    <string name="test_unknown_error">Unknown error</string>
+    <string name="test_timeout">Timed out waiting for the engine result.</string>
+    <string name="test_error_prefix">Error: %1$s</string>
+
+    <string name="setup_step_1">1. Enable the Reckless Chess module in Vector / LSPosed.</string>
+    <string name="setup_step_2">2. Select scope: com.chess and com.splendapps.checkmate.</string>
+    <string name="setup_step_3">3. Force-stop both apps, then reopen them.</string>
+
+    <string name="save">Save settings</string>
+    <string name="saved">Settings saved</string>
+    <string name="saved_idle">Settings are saved on device and pushed to hooked apps through the framework service.</string>
+    <string name="saved_summary">Saved: %1$d ms · depth %2$d · MultiPV %3$d</string>
+    <string name="saved_summary_adjusted">Saved (values clamped): %1$d ms · depth %2$d · MultiPV %3$d</string>
+    <string name="sync_synced">Synced to hooked apps; new analyses use it within ~2 s.</string>
+    <string name="sync_unavailable">Saved on device only; framework service unavailable. Will sync when connected.</string>
+    <string name="sync_failed">Saved on device, but pushing to hooked apps failed.</string>
+    <string name="note">Configuration is shared with the hook process through YukiHook remote preferences. After installing or changing scope, force-stop the target app and reopen it. Toggle the module and select its scope in the Vector manager (com.chess and com.splendapps.checkmate).</string>
+</resources>

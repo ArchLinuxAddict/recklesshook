@@ -1,0 +1,23 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+**/build/
+.kotlin/
+*.iml
+.idea/
+.vscode/
+local.properties
+
+# Distribution artifacts (built locally, never committed)
+dist/
+*.apk
+*.aab
+
+# Signing material (never commit keys or passwords)
+*.jks
+*.keystore
+keystore.properties
+
+# OS / editor noise
+.DS_Store
+*.swp

@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a problem with the overlay, engine, or settings
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include account names, personal data, or screenshots that reveal private information.
+  - type: input
+    id: module-version
+    attributes:
+      label: Module version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target app
+      options:
+        - Chess.com (com.chess)
+        - Checkmate (com.splendapps.checkmate)
+        - Both
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: target-version
+    attributes:
+      label: Target app version
+      placeholder: "e.g. 4.10.40"
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework
+      options:
+        - LSPosed
+        - Vector
+        - LSPatch (non-root)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version and device
+      placeholder: "Android 15, Pixel 8"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Enable the module for ...
+        2. Open ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logcat output
+      description: Filter for the tag `RecklessChess`. Remove any personal information.
+      render: text
